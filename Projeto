@@ -1,0 +1,163 @@
+import React from "react";
+import { View, StyleSheet, Image, Text, TouchableOpacity } from "react-native";
+
+export default function ProfileCard() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.card}>
+        <Image
+          source={{
+            uri: "https://images.unsplash.com/photo-1667227283849-24396056348f?ixlib=rb-4.1.0&q=60&w=3000",
+          }}
+          style={styles.coverImage}
+        />
+
+        <Image
+          source={{
+            uri: "https://images.unsplash.com/photo-1667227283849-24396056348f?ixlib=rb-4.1.0&q=60&w=3000",
+          }}
+          style={styles.profileImage}
+        />
+
+        <Text style={styles.profileName}>Lucas Souza</Text>
+        <Text style={styles.profileBio}>
+          Não gostei de programar em React!!!
+        </Text>
+
+        {/* Localização e e-mail */}
+        <View style={styles.infoRow}>
+          <Text style={styles.infoText}>📍 Hungary</Text>
+          <Text style={styles.infoText}>✉️ Send E-mail</Text>
+        </View>
+
+        {/* Seguidores e Seguindo (sem linha separadora acima) */}
+        <View style={styles.followContainer}>
+          <View style={styles.followBoxLeft}>
+            <Text style={styles.followNumber}>8,100</Text>
+            <Text style={styles.followLabel}>Followers</Text>
+          </View>
+          <View style={styles.verticalDivider} />
+          <View style={styles.followBoxRight}>
+            <Text style={styles.followNumber}>3,650</Text>
+            <Text style={styles.followLabel}>Following</Text>
+          </View>
+        </View>
+
+        {/* Botão Follow */}
+        <TouchableOpacity style={styles.followButton}>
+          <Text style={styles.followButtonText}>Follow</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f3f4f6",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  card: {
+    width: 320,
+    height: 390,
+    backgroundColor: "#fff",
+    borderRadius: 30,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    elevation: 8,
+    borderWidth: 1,
+    borderColor: "#e5e7eb",
+    alignItems: "center",
+  },
+  coverImage: {
+    width: "100%",
+    height: 120,
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+  },
+  profileImage: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    borderWidth: 3,
+    borderColor: "#fff",
+    position: "absolute",
+    top: 80,
+    alignSelf: "center",
+    resizeMode: "cover",
+  },
+  profileName: {
+    marginTop: 60,
+    textAlign: "center",
+    fontSize: 20,
+    fontWeight: "600",
+    color: "#111827",
+  },
+  profileBio: {
+    marginTop: 8,
+    textAlign: "center",
+    fontSize: 12,
+    fontWeight: "500",
+    color: "#4b5563",
+  },
+  infoRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "80%",
+    marginTop: 15,
+    marginBottom: 10,
+  },
+  infoText: {
+    fontSize: 13,
+    color: "#374151",
+  },
+  followContainer: {
+    flexDirection: "row",
+    width: "100%",
+    height: 70,
+    backgroundColor: "#f9fafb",
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: "#e5e7eb",
+  },
+  followBoxLeft: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  followBoxRight: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  verticalDivider: {
+    width: 1,
+    backgroundColor: "#e5e7eb",
+  },
+  followNumber: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#111827",
+  },
+  followLabel: {
+    fontSize: 12,
+    color: "#4b5563",
+  },
+  followButton: {
+    backgroundColor: "#22c55e",
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
+    width: "100%",
+    paddingVertical: 14,
+    alignItems: "center",
+  },
+  followButtonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+});
